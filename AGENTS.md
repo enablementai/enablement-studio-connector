@@ -32,9 +32,9 @@ This repo is the public connector plugin: skills, docs and `mcp.json`, with no a
 
 Use it for: commit or PR summaries, changelog and doc drafts, test/build/CI log triage, extracting fields into JSON, classifying or labeling items, and summarizing long files you only need the gist of.
 
-Do not use it for: writing or editing production code, architecture or design decisions, security-sensitive review, anything that needs tools, or inputs over ~24k tokens.
+Do not use it for: writing or editing production code, architecture or design decisions, security-sensitive review, anything that needs tools, or inputs over ~24k tokens. Keep secrets and private data out of it.
 
-How: `local-ai summarize --kind pr --diff`, `local-ai triage --file <log>`, `local-ai extract --file <f> --schema <name>`. Run `local-ai health` to see if it is up.
+How: PR summary: `local-ai summarize --kind pr --range <base>...HEAD` (check the real base first, e.g. `git merge-base` or the PR's base branch; don't assume a clean checkout means an empty PR). Uncommitted work: `--diff` or `--diff staged`. Also `local-ai triage --file <log>`, `local-ai extract --file <f> --schema <name>`. Run `local-ai health` to see if it is up.
 Treat the output as a draft: check it, and run the repo's normal check before committing anything based on it.
-If it exits non-zero, do the task yourself and move on. Never block on local AI.
+If the helper exits nonzero, or the input is sensitive or private, do the task yourself and move on. Never block on local AI.
 After using or discarding a result: `local-ai verdict <id> accepted|edited|rejected`.
