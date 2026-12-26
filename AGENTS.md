@@ -25,3 +25,16 @@ Release two or three finished PRs together when they touch different files. Afte
 When the full check takes more than ten minutes, make the slowest tests faster and keep every test. When a test is flaky, fix its cause.
 
 This repo is the public connector plugin: skills, docs and `mcp.json`, with no automated test suite, no GitHub Actions workflows and no deploy script. `TESTING.md` is a manual walkthrough for reviewers in Cursor, not an automated check.
+
+## Local AI (optional helper on this Mac)
+
+`local-ai` sends bounded text tasks to the local Gemma model in LM Studio. It is a helper, not a coder.
+
+Use it for: commit or PR summaries, changelog and doc drafts, test/build/CI log triage, extracting fields into JSON, classifying or labeling items, and summarizing long files you only need the gist of.
+
+Do not use it for: writing or editing production code, architecture or design decisions, security-sensitive review, anything that needs tools, or inputs over ~24k tokens.
+
+How: `local-ai summarize --kind pr --diff`, `local-ai triage --file <log>`, `local-ai extract --file <f> --schema <name>`. Run `local-ai health` to see if it is up.
+Treat the output as a draft: check it, and run the repo's normal check before committing anything based on it.
+If it exits non-zero, do the task yourself and move on. Never block on local AI.
+After using or discarding a result: `local-ai verdict <id> accepted|edited|rejected`.
