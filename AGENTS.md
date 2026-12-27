@@ -26,15 +26,20 @@ When the full check takes more than ten minutes, make the slowest tests faster a
 
 This repo is the public connector plugin: skills, docs and `mcp.json`, with no automated test suite, no GitHub Actions workflows and no deploy script. `TESTING.md` is a manual walkthrough for reviewers in Cursor, not an automated check.
 
-## Local AI (optional helper on this Mac)
+<!-- local-ai pointer v1 -->
+## Local AI (night shift; daytime use only when Ryan asks)
 
-`local-ai` sends bounded text tasks to the local Gemma model in LM Studio. It is a helper, not a coder.
+Do quick tasks yourself: summaries, labels, short triage, and small drafts. Call `local-ai` during the day only when Ryan asks for it in that session, because Gemma needs about 16 GiB free.
+If `local-ai` exits 3, do the task yourself. Do not retry.
+Do not use it to write or edit production code, or for architecture, design, or security review. The input-size limit is in the README: tokens estimated at 2.5 characters each, against the loaded context length (default 32768).
 
-Use it for: commit or PR summaries, changelog and doc drafts, test/build/CI log triage, extracting fields into JSON, classifying or labeling items, and summarizing long files you only need the gist of.
+Queue slow, non-urgent batch work for the 1:00 AM night shift:
+`local-ai-enqueue --created-by <harness> --task <task> --kind <kind> (--file <path> | --gh-repo <owner/repo> --gh-pr <n> | --gh-run-id <id>)`
+`--created-by` is the harness name (`codex`, `claude`, `antigravity`, `grok-build`, `grok-bot`). `--task` is `summarize`, `triage`, `extract`, `classify`, or `draft`.
+`--kind`: summarize `commit|pr|doc|log`; triage `test|build|ci`; extract a schema name; classify `labels`; draft the task text. See `local-ai-enqueue --help`.
+Do not queue the nightly repo digest or CI failure triage for the 12 enablementai repos. The night shift already writes those.
+Never send material marked CUI, FOUO, or distribution-limited to the queue or to `local-ai`. Keep secrets and private data out of it.
 
-Do not use it for: writing or editing production code, architecture or design decisions, security-sensitive review, anything that needs tools, or inputs over ~24k tokens. Keep secrets and private data out of it.
-
-How: PR summary: `local-ai summarize --kind pr --range <base>...HEAD` (check the real base first, e.g. `git merge-base` or the PR's base branch; don't assume a clean checkout means an empty PR). Uncommitted work: `--diff` or `--diff staged`. Also `local-ai triage --file <log>`, `local-ai extract --file <f> --schema <name>`. Run `local-ai health` to see if it is up.
-Treat the output as a draft: check it, and run the repo's normal check before committing anything based on it.
-If the helper exits nonzero, or the input is sensitive or private, do the task yourself and move on. Never block on local AI.
-After using or discarding a result: `local-ai verdict <id> accepted|edited|rejected`.
+Results are in `~/Desktop/00_Agent_Context/local-ai/night/results/YYYY-MM-DD/` (`NIGHTLY.md` and per-job files). They are unverified local-model drafts. Check them against the source before relying on them, and never paste them into PRs, docs, or user-facing text without checking.
+Details: `~/Desktop/00_Agent_Context/scripts/local-ai-README.md` and `~/Desktop/00_Agent_Context/scripts/local-ai-night-README.md`.
+<!-- end local-ai pointer -->
